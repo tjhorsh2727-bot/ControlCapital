@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hogar en Orden 🏠✨</title>
+
+<style>
+:root{
+  --morado:#b99be8;
+  --morado-oscuro:#7652b7;
+  --morado-suave:#eee5fb;
+  --celeste:#bfefff;
+  --celeste-oscuro:#64bfdc;
+  --celeste-suave:#e8faff;
+  --rosa:#ffc9df;
+  --rosa-oscuro:#df7da7;
+  --rosa-suave:#fff0f6;
+  --verde:#d9f56a;
+  --verde-oscuro:#7da51a;
+  --verde-suave:#eff8cf;
+  --blanco:#fff;
+  --texto:#302b3b;
+  --gris:#756f7d;
+  --sombra:0 8px 25px rgba(105,75,145,.13);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:"Arial Rounded MT Bold",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%,#ffe5f0 0,transparent 25%),
+    radial-gradient(circle at 90% 20%,#dff8ff 0,transparent 25%),
+    radial-gradient(circle at 80% 90%,#edffd0 0,transparent 25%),
+    linear-gradient(135deg,#fcfaff,#f5f1ff,#faffed);
+  color:var(--texto);
+  min-height:100vh;
+}
+
+button,input,select{
+  font-family:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.app{
+  max-width:1200px;
+  margin:auto;
+  min-height:100vh;
+}
+
+header{
+  padding:28px 25px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.logo{
+  width:62px;
+  height:62px;
+  border-radius:20px;
+  background:linear-gradient(135deg,var(--morado),var(--rosa));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:31px;
+  box-shadow:var(--sombra);
+  border:3px solid white;
+}
+
+.brand h1{
+  font-size:27px;
+  color:var(--morado-oscuro);
+  margin-bottom:4px;
+}
+
+.brand p{
+  font-size:13px;
+  color:var(--gris);
+}
+
+.fecha{
+  background:white;
+  padding:12px 16px;
+  border-radius:15px;
+  box-shadow:var(--sombra);
+  font-size:13px;
+  text-transform:capitalize;
+  border:2px solid var(--celeste);
+}
+
+nav{
+  display:flex;
+  gap:9px;
+  padding:0 25px 20px;
+  overflow-x:auto;
+}
+
+nav button{
+  border:2px solid transparent;
+  background:white;
+  color:var(--morado-oscuro);
+  padding:12px 18px;
+  border-radius:16px;
+  font-weight:bold;
+  transition:.2s;
+  box-shadow:0 4px 12px rgba(100,80,140,.08);
+}
+
+nav button:hover{
+  transform:translateY(-3px);
+  border-color:var(--rosa);
+}
+
+nav button.active{
+  background:linear-gradient(135deg,var(--morado-oscuro),var(--morado));
+  color:white;
+}
+
+main{
+  padding:0 25px 40px;
+}
+
+.vista{
+  display:none;
+}
+
+.vista.active{
+  display:block;
+}
+
+.hero{
+  background:linear-gradient(120deg,#d9c8f7,#c9f1ff,#e5f9a7);
+  border-radius:28px;
+  padding:30px;
+  margin-bottom:22px;
+  box-shadow:var(--sombra);
+  border:3px solid white;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::after{
+  content:"🌸 ✨ 🏠 ✨ 🌸";
+  position:absolute;
+  right:25px;
+  bottom:18px;
+  font-size:25px;
+}
+
+.hero h2{
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.hero p{
+  color:#50485b;
+  max-width:720px;
+  line-height:1.5;
+}
+
+.estadisticas{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.estadistica{
+  background:white;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--sombra);
+  border:2px solid transparent;
+}
+
+.estadistica:nth-child(1){border-color:var(--morado);}
+.estadistica:nth-child(2){border-color:var(--verde);}
+.estadistica:nth-child(3){border-color:var(--rosa);}
+.estadistica:nth-child(4){border-color:var(--celeste);}
+
+.estadistica h3{
+  color:var(--morado-oscuro);
+  font-size:30px;
+  margin-bottom:5px;
+}
+
+.estadistica p{
+  color:var(--gris);
+  font-size:13px;
+}
+
+.titulo-seccion{
+  font-size:21px;
+  margin:28px 0 14px;
+  color:var(--morado-oscuro);
+}
+
+.titulo-seccion::before{
+  content:"✨ ";
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--sombra);
+  border:2px solid var(--celeste);
+}
+
+.lista-tareas{
+  display:grid;
+  gap:10px;
+}
+
+.tarea{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  background:linear-gradient(90deg,#fff9fc,#f9fdff);
+  border:2px solid #eee8f7;
+  border-radius:17px;
+  padding:15px;
+  transition:.2s;
+}
+
+.tarea:hover{
+  transform:translateX(3px);
+  box-shadow:0 5px 15px rgba(100,80,140,.08);
+}
+
+.tarea.completada{
+  opacity:.55;
+}
+
+.tarea.completada .informacion-tarea strong{
+  text-decoration:line-through;
+}
+
+.check{
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  border:2px solid var(--morado);
+  background:white;
+  flex-shrink:0;
+  font-weight:bold;
+  color:var(--morado-oscuro);
+}
+
+.tarea.completada .check{
+  background:var(--verde);
+  border-color:var(--verde-oscuro);
+  color:#465500;
+}
+
+.informacion-tarea{
+  flex:1;
+}
+
+.informacion-tarea strong{
+  display:block;
+  margin-bottom:4px;
+}
+
+.informacion-tarea small{
+  color:var(--gris);
+  display:block;
+  line-height:1.5;
+}
+
+.prioridad{
+  padding:6px 10px;
+  border-radius:10px;
+  background:var(--verde-suave);
+  color:var(--verde-oscuro);
+  font-size:11px;
+  font-weight:bold;
+}
+
+.recordatorio{
+  display:inline-block;
+  margin-top:4px;
+  padding:3px 7px;
+  border-radius:8px;
+  background:var(--rosa-suave);
+  color:var(--rosa-oscuro);
+  font-size:11px;
+  font-weight:bold;
+}
+
+.formulario{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr auto;
+  gap:10px;
+  background:white;
+  padding:17px;
+  border-radius:20px;
+  box-shadow:var(--sombra);
+  margin-bottom:17px;
+  border:2px solid var(--celeste);
+}
+
+input,select{
+  width:100%;
+  border:2px solid #e4dced;
+  border-radius:13px;
+  padding:12px;
+  outline:none;
+  background:white;
+  color:var(--texto);
+}
+
+input:focus,select:focus{
+  border-color:var(--rosa-oscuro);
+}
+
+.boton{
+  border:none;
+  border-radius:13px;
+  padding:12px 18px;
+  font-weight:bold;
+  background:linear-gradient(135deg,var(--morado-oscuro),var(--morado));
+  color:white;
+  box-shadow:0 4px 10px rgba(118,82,183,.18);
+}
+
+.boton:hover{
+  transform:translateY(-2px);
+}
+
+.boton-verde{
+  background:linear-gradient(135deg,var(--verde),#c5eb50);
+  color:#465500;
+}
+
+.boton-celeste{
+  background:linear-gradient(135deg,var(--celeste),#a7e5f7);
+  color:#286d83;
+}
+
+.recordatorio-panel{
+  background:linear-gradient(135deg,#fff0f6,#e8faff);
+  border:2px solid var(--rosa);
+  padding:16px;
+  border-radius:18px;
+  margin-bottom:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.recordatorio-panel p{
+  font-size:13px;
+  color:var(--gris);
+  margin-top:4px;
+}
+
+.calendario{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:8px;
+}
+
+.nombre-dia{
+  text-align:center;
+  color:var(--morado-oscuro);
+  font-weight:bold;
+  padding:8px;
+  background:var(--rosa-suave);
+  border-radius:10px;
+}
+
+.dia{
+  background:white;
+  border-radius:14px;
+  min-height:80px;
+  padding:9px;
+  box-shadow:var(--sombra);
+  border:1px solid #eee8f7;
+}
+
+.dia strong{
+  color:var(--gris);
+  font-size:12px;
+}
+
+.evento{
+  margin-top:7px;
+  background:var(--celeste-suave);
+  color:var(--celeste-oscuro);
+  padding:5px;
+  border-radius:8px;
+  font-size:10px;
+}
+
+.lista-compras{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.producto{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:white;
+  padding:15px;
+  border-radius:17px;
+  box-shadow:var(--sombra);
+  border:2px solid var(--rosa);
+}
+
+.producto input{
+  width:auto;
+}
+
+.producto.comprado span{
+  text-decoration:line-through;
+  opacity:.5;
+}
+
+.vacio{
+  text-align:center;
+  color:var(--gris);
+  padding:30px;
+  background:white;
+  border-radius:18px;
+  border:2px dashed var(--celeste);
+}
+
+.notificacion{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:linear-gradient(135deg,var(--morado-oscuro),var(--morado));
+  color:white;
+  padding:15px 20px;
+  border-radius:17px;
+  display:none;
+  z-index:1000;
+  box-shadow:0 8px 25px rgba(80,50,120,.25);
+  font-weight:bold;
+  max-width:350px;
+}
+
+.notificacion-recordatorio{
+  position:fixed;
+  top:20px;
+  right:20px;
+  width:350px;
+  background:white;
+  border:3px solid var(--rosa);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 10px 35px rgba(70,50,100,.25);
+  z-index:2000;
+  animation:aparecer .4s ease;
+}
+
+.notificacion-recordatorio h3{
+  color:var(--morado-oscuro);
+  margin-bottom:8px;
+}
+
+.notificacion-recordatorio p{
+  color:var(--gris);
+  line-height:1.5;
+}
+
+.cerrar-recordatorio{
+  margin-top:12px;
+  border:none;
+  background:var(--verde);
+  color:#465500;
+  padding:9px 14px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+@keyframes aparecer{
+  from{
+    opacity:0;
+    transform:translateY(-20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:1000px){
+
+  .formulario{
+    grid-template-columns:1fr 1fr;
+  }
+
+}
+
+@media(max-width:850px){
+
+  .estadisticas{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:600px){
+
+  header{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .estadisticas{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .formulario{
+    grid-template-columns:1fr;
+  }
+
+  .lista-compras{
+    grid-template-columns:1fr;
+  }
+
+  .calendario{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero h2{
+    font-size:25px;
+  }
+
+  .notificacion-recordatorio{
+    left:15px;
+    right:15px;
+    width:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+<div class="brand">
+
+<div class="logo">🏠</div>
+
+<div>
+<h1>Hogar en Orden ✨</h1>
+
+<p>
+Organiza, reparte y recuerda las actividades del hogar. 💕
+</p>
+</div>
+
+</div>
+
+<div class="fecha" id="fechaActual"></div>
+
+</header>
+
+
+<nav>
+
+<button class="active" onclick="mostrarVista('inicio',this)">
+🏠 Inicio
+</button>
+
+<button onclick="mostrarVista('tareas',this)">
+📝 Tareas
+</button>
+
+<button onclick="mostrarVista('calendario',this)">
+📅 Calendario
+</button>
+
+<button onclick="mostrarVista('compras',this)">
+🛒 Compras
+</button>
+
+</nav>
+
+
+<main>
+
+<section id="inicio" class="vista active">
+
+<div class="hero">
+
+<h2>¡Hola, familia! 👋💗</h2>
+
+<p>
+Ten todas las responsabilidades de tu hogar
+en un solo lugar. Reparte tareas, revisa
+pendientes y evita olvidos. ✨
+</p>
+
+</div>
+
+
+<div class="recordatorio-panel">
+
+<div>
+
+<strong>🔔 Recordatorios de tareas</strong>
+
+<p>
+Activa las notificaciones para recibir avisos de tus tareas pendientes.
+</p>
+
+</div>
+
+<button
+class="boton boton-celeste"
+onclick="activarNotificaciones()">
+
+🔔 Activar
+
+</button>
+
+</div>
+
+
+<div class="estadisticas">
+
+<div class="estadistica">
+<h3 id="totalTareas">0</h3>
+<p>📝 Tareas totales</p>
+</div>
+
+<div class="estadistica">
+<h3 id="tareasCompletadas">0</h3>
+<p>✅ Tareas completadas</p>
+</div>
+
+<div class="estadistica">
+<h3 id="tareasPendientes">0</h3>
+<p>⏰ Tareas pendientes</p>
+</div>
+
+<div class="estadistica">
+<h3 id="productosPendientes">0</h3>
+<p>🛒 Productos pendientes</p>
+</div>
+
+</div>
+
+
+<h2 class="titulo-seccion">
+Pendientes de hoy 💕
+</h2>
+
+<div id="tareasInicio" class="lista-tareas"></div>
+
+</section>
+
+
+<section id="tareas" class="vista">
+
+<h2 class="titulo-seccion">
+Tareas del hogar 📝
+</h2>
+
+
+<div class="formulario">
+
+<input
+id="nombreTarea"
+type="text"
+placeholder="🧹 Ej.: Limpiar la cocina">
+
+
+<select id="responsableTarea">
+
+<option>🙋 Yo</option>
+<option>👩 Mamá</option>
+<option>👨 Papá</option>
+<option>🧒 Hijo/a</option>
+<option>👨‍👩‍👧 Todos</option>
+
+</select>
+
+
+<select id="prioridadTarea">
+
+<option>🌷 Normal</option>
+<option>💗 Importante</option>
+<option>🚨 Urgente</option>
+
+</select>
+
+
+<input
+id="horaTarea"
+type="time"
+title="Hora del recordatorio">
+
+
+<button
+class="boton"
+onclick="agregarTarea()">
+
+✨ Agregar
+
+</button>
+
+</div>
+
+
+<div class="card" style="margin-bottom:18px;">
+
+<strong>🔔 Hora del recordatorio</strong>
+
+<p style="color:var(--gris);font-size:13px;margin-top:5px;">
+
+Selecciona una hora para que la app recuerde al responsable
+que tiene esta tarea pendiente.
+
+</p>
+
+</div>
+
+
+<div id="listaTareas" class="lista-tareas"></div>
+
+</section>
+
+
+<section id="calendario" class="vista">
+
+<h2 class="titulo-seccion">
+Calendario familiar 📅
+</h2>
+
+<div class="card">
+
+<div id="calendarioContenido" class="calendario"></div>
+
+</div>
+
+</section>
+
+
+<section id="compras" class="vista">
+
+<h2 class="titulo-seccion">
+Lista de compras compartida 🛒
+</h2>
+
+<div
+class="formulario"
+style="grid-template-columns:1fr auto;">
+
+<input
+id="nombreProducto"
+type="text"
+placeholder="🥛 Ej.: Leche">
+
+<button
+class="boton boton-verde"
+onclick="agregarProducto()">
+
+🍋 + Agregar
+
+</button>
+
+</div>
+
+<div id="listaCompras" class="lista-compras"></div>
+
+</section>
+
+</main>
+</div>
+
+
+<div id="notificacion" class="notificacion"></div>
+
+<script>
+
+/* ==============================
+   DATOS
+============================== */
+
+let tareas =
+JSON.parse(localStorage.getItem("hogar_tareas")) || [
+
+{
+nombre:"🧹 Limpiar la cocina",
+responsable:"🙋 Yo",
+prioridad:"💗 Importante",
+hora:"18:00",
+completada:false,
+recordado:false
+},
+
+{
+nombre:"🗑️ Sacar la basura",
+responsable:"👨 Papá",
+prioridad:"🌷 Normal",
+hora:"19:00",
+completada:false,
+recordado:false
+},
+
+{
+nombre:"🛒 Comprar productos para la semana",
+responsable:"👨‍👩‍👧 Todos",
+prioridad:"🚨 Urgente",
+hora:"17:00",
+completada:true,
+recordado:false
+}
+
+];
+
+
+let productos =
+JSON.parse(localStorage.getItem("hogar_productos")) || [
+
+{
+nombre:"🥛 Leche",
+comprado:false
+},
+
+{
+nombre:"🍞 Pan",
+comprado:false
+},
+
+{
+nombre:"🍎 Frutas",
+comprado:true
+}
+
+];
+
+
+/* ==============================
+   FECHA
+============================== */
+
+document.getElementById("fechaActual").textContent =
+new Intl.DateTimeFormat(
+"es-PE",
+{
+weekday:"long",
+day:"numeric",
+month:"long"
+}
+).format(new Date());
+
+
+/* ==============================
+   GUARDAR
+============================== */
+
+function guardarDatos(){
+
+localStorage.setItem(
+"hogar_tareas",
+JSON.stringify(tareas)
+);
+
+localStorage.setItem(
+"hogar_productos",
+JSON.stringify(productos)
+);
+
+}
+
+
+/* ==============================
+   VISTAS
+============================== */
+
+function mostrarVista(id,boton){
+
+document
+.querySelectorAll(".vista")
+.forEach(
+vista=>vista.classList.remove("active")
+);
+
+document
+.getElementById(id)
+.classList.add("active");
+
+document
+.querySelectorAll("nav button")
+.forEach(
+b=>b.classList.remove("active")
+);
+
+boton.classList.add("active");
+
+actualizarTodo();
+
+}
+
+
+/* ==============================
+   AGREGAR TAREA
+============================== */
+
+function agregarTarea(){
+
+const nombre =
+document.getElementById("nombreTarea").value.trim();
+
+if(!nombre){
+
+mostrarNotificacion(
+"🌸 Escribe una tarea primero."
+);
+
+return;
+
+}
+
+const responsable =
+document.getElementById("responsableTarea").value;
+
+const prioridad =
+document.getElementById("prioridadTarea").value;
+
+const hora =
+document.getElementById("horaTarea").value;
+
+
+if(!hora){
+
+mostrarNotificacion(
+"⏰ Selecciona una hora para el recordatorio."
+);
+
+return;
+
+}
+
+
+tareas.unshift({
+
+nombre:nombre,
+
+responsable:responsable,
+
+prioridad:prioridad,
+
+hora:hora,
+
+completada:false,
+
+recordado:false
+
+});
+
+
+document.getElementById("nombreTarea").value="";
+
+document.getElementById("horaTarea").value="";
+
+guardarDatos();
+
+actualizarTodo();
+
+mostrarNotificacion(
+"✨ ¡Tarea agregada con recordatorio!"
+);
+
+}
+
+
+/* ==============================
+   COMPLETAR
+============================== */
+
+function cambiarEstadoTarea(indice){
+
+tareas[indice].completada =
+!tareas[indice].completada;
+
+guardarDatos();
+
+actualizarTodo();
+
+if(tareas[indice].completada){
+
+mostrarNotificacion(
+"🎉 ¡Tarea completada! Muy bien 💚"
+);
+
+}
+
+}
+
+
+/* ==============================
+   HTML TAREA
+============================== */
+
+function crearTareaHTML(tarea,indice){
+
+return `
+
+<div class="tarea ${tarea.completada?"completada":""}">
+
+<button
+class="check"
+onclick="cambiarEstadoTarea(${indice})">
+
+${tarea.completada?"✓":""}
+
+</button>
+
+
+<div class="informacion-tarea">
+
+<strong>
+
+${escaparHTML(tarea.nombre)}
+
+</strong>
+
+
+<small>
+
+👤 Responsable:
+${escaparHTML(tarea.responsable)}
+
+</small>
+
+
+${
+tarea.hora
+?
+`<span class="recordatorio">
+🔔 Recordatorio: ${escaparHTML(tarea.hora)}
+</span>`
+:""
+}
+
+</div>
+
+
+<span class="prioridad">
+
+${escaparHTML(tarea.prioridad)}
+
+</span>
+
+</div>
+
+`;
+
+}
+
+
+/* ==============================
+   PRODUCTOS
+============================== */
+
+function agregarProducto(){
+
+const nombre =
+document.getElementById("nombreProducto")
+.value.trim();
+
+if(!nombre){
+
+mostrarNotificacion(
+"🌸 Escribe un producto primero."
+);
+
+return;
+
+}
+
+productos.push({
+
+nombre:"🛒 "+nombre,
+
+comprado:false
+
+});
+
+document.getElementById("nombreProducto").value="";
+
+guardarDatos();
+
+actualizarTodo();
+
+mostrarNotificacion(
+"🍋 ¡Producto agregado!"
+);
+
+}
+
+
+function cambiarEstadoProducto(indice){
+
+productos[indice].comprado =
+!productos[indice].comprado;
+
+guardarDatos();
+
+actualizarTodo();
+
+}
+
+
+/* ==============================
+   ACTUALIZAR
+============================== */
+
+function actualizarTodo(){
+
+actualizarEstadisticas();
+
+actualizarTareas();
+
+actualizarInicio();
+
+actualizarCompras();
+
+actualizarCalendario();
+
+}
+
+
+/* ==============================
+   ESTADÍSTICAS
+============================== */
+
+function actualizarEstadisticas(){
+
+const total=tareas.length;
+
+const completadas =
+tareas.filter(t=>t.completada).length;
+
+const pendientes =
+tareas.filter(t=>!t.completada).length;
+
+const comprasPendientes =
+productos.filter(p=>!p.comprado).length;
+
+
+document.getElementById("totalTareas").textContent=total;
+
+document.getElementById("tareasCompletadas").textContent=completadas;
+
+document.getElementById("tareasPendientes").textContent=pendientes;
+
+document.getElementById("productosPendientes").textContent=
+comprasPendientes;
+
+}
+
+
+/* ==============================
+   TAREAS
+============================== */
+
+function actualizarTareas(){
+
+const contenedor =
+document.getElementById("listaTareas");
+
+if(tareas.length===0){
+
+contenedor.innerHTML=`
+
+<div class="vacio">
+
+🏠💗
+
+<br><br>
+
+No hay tareas todavía.
+
+</div>
+
+`;
+
+return;
+
+}
+
+contenedor.innerHTML =
+tareas
+.map(
+(tarea,indice)=>
+crearTareaHTML(tarea,indice)
+)
+.join("");
+
+}
+
+
+/* ==============================
+   INICIO
+============================== */
+
+function actualizarInicio(){
+
+const contenedor =
+document.getElementById("tareasInicio");
+
+const pendientes =
+tareas
+.map(
+(tarea,indice)=>({tarea,indice})
+)
+.filter(
+(e)=>!e.tarea.completada
+)
+.slice(0,4);
+
+
+if(pendientes.length===0){
+
+contenedor.innerHTML=`
+
+<div class="card vacio">
+
+🎉💚
+
+<br><br>
+
+¡No tienes tareas pendientes!
+
+<br>
+
+✨ ¡Excelente trabajo! ✨
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+contenedor.innerHTML =
+pendientes
+.map(
+(e)=>
+crearTareaHTML(
+e.tarea,
+e.indice
+)
+)
+.join("");
+
+}
+
+
+/* ==============================
+   COMPRAS
+============================== */
+
+function actualizarCompras(){
+
+const contenedor =
+document.getElementById("listaCompras");
+
+if(productos.length===0){
+
+contenedor.innerHTML=`
+
+<div class="vacio">
+
+🛒🌸
+
+<br><br>
+
+No hay productos en la lista.
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+contenedor.innerHTML =
+productos
+.map(
+(producto,indice)=>`
+
+<div class="
+producto
+${producto.comprado?"comprado":""}
+">
+
+<input
+type="checkbox"
+${producto.comprado?"checked":""}
+
+onchange="cambiarEstadoProducto(${indice})"
+>
+
+<span>
+
+${escaparHTML(producto.nombre)}
+
+</span>
+
+</div>
+
+`
+)
+.join("");
+
+}
+
+
+/* ==============================
+   CALENDARIO
+============================== */
+
+function actualizarCalendario(){
+
+const calendario =
+document.getElementById("calendarioContenido");
+
+const nombresDias=[
+"Lun","Mar","Mié","Jue","Vie","Sáb","Dom"
+];
+
+let html="";
+
+nombresDias.forEach(dia=>{
+
+html+=`
+
+<div class="nombre-dia">
+
+${dia} 🌸
+
+</div>
+
+`;
+
+});
+
+
+const fecha=new Date();
+
+const año=fecha.getFullYear();
+
+const mes=fecha.getMonth();
+
+const primerDia=new Date(año,mes,1);
+
+let inicio=(primerDia.getDay()+6)%7;
+
+const cantidadDias=
+new Date(año,mes+1,0).getDate();
+
+
+for(let i=0;i<inicio;i++){
+
+html+="<div></div>";
+
+}
+
+
+for(let dia=1;dia<=cantidadDias;dia++){
+
+const esHoy=dia===fecha.getDate();
+
+html+=`
+
+<div
+class="dia"
+style="${
+esHoy
+?"outline:3px solid #b99be8;"
+:""
+}">
+
+<strong>${dia}</strong>
+
+${
+esHoy
+?
+`
+<div class="evento">
+✨ Actividades de hoy
+</div>
+`
+:""
+}
+
+</div>
+
+`;
+
+}
+
+
+calendario.innerHTML=html;
+
+}
+
+
+/* ==============================
+   ESCAPAR HTML
+============================== */
+
+function escaparHTML(texto){
+
+return String(texto).replace(
+/[&<>"']/g,
+function(caracter){
+
+const caracteres={
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+
+};
+
+return caracteres[caracter];
+
+}
+);
+
+}
+
+
+/* ==============================
+   NOTIFICACIÓN INTERNA
+============================== */
+
+let temporizadorNotificacion;
+
+function mostrarNotificacion(mensaje){
+
+const elemento =
+document.getElementById("notificacion");
+
+elemento.textContent=mensaje;
+
+elemento.style.display="block";
+
+clearTimeout(temporizadorNotificacion);
+
+temporizadorNotificacion =
+setTimeout(
+()=>{
+elemento.style.display="none";
+},
+3000
+);
+
+}
+
+
+/* ==============================
+   NOTIFICACIONES DEL NAVEGADOR
+============================== */
+
+async function activarNotificaciones(){
+
+if(!("Notification" in window)){
+
+mostrarNotificacion(
+"😔 Tu navegador no permite notificaciones."
+);
+
+return;
+
+}
+
+
+if(Notification.permission==="granted"){
+
+mostrarNotificacion(
+"🔔 ¡Los recordatorios ya están activados!"
+);
+
+return;
+
+}
+
+
+const permiso =
+await Notification.requestPermission();
+
+
+if(permiso==="granted"){
+
+mostrarNotificacion(
+"💗 ¡Recordatorios activados correctamente!"
+);
+
+new Notification(
+"🏠 Hogar en Orden",
+{
+body:"✨ Recibirás recordatorios de tus tareas pendientes."
+}
+);
+
+}else{
+
+mostrarNotificacion(
+"⚠️ Debes permitir las notificaciones en tu navegador."
+);
+
+}
+
+}
+
+
+/* ==============================
+   REVISAR RECORDATORIOS
+============================== */
+
+function revisarRecordatorios(){
+
+const ahora=new Date();
+
+const horas=
+String(ahora.getHours()).padStart(2,"0");
+
+const minutos=
+String(ahora.getMinutes()).padStart(2,"0");
+
+const horaActual=
+`${horas}:${minutos}`;
+
+
+let cambio=false;
+
+
+tareas.forEach((tarea)=>{
+
+if(
+!tarea.completada &&
+tarea.hora===horaActual &&
+tarea.recordado!==horaActual
+){
+
+mostrarRecordatorio(tarea);
+
+if(
+"Notification" in window &&
+Notification.permission==="granted"
+){
+
+new Notification(
+"🔔 Hogar en Orden",
+{
+body:
+`${tarea.responsable}, tienes pendiente: ${tarea.nombre}`,
+icon:""
+}
+);
+
+}
+
+
+tarea.recordado=horaActual;
+
+cambio=true;
+
+}
+
+});
+
+
+if(cambio){
+
+guardarDatos();
+
+}
+
+}
+
+
+/* ==============================
+   MOSTRAR RECORDATORIO BONITO
+============================== */
+
+function mostrarRecordatorio(tarea){
+
+const anterior =
+document.querySelector(
+".notificacion-recordatorio"
+);
+
+if(anterior){
+
+anterior.remove();
+
+}
+
+
+const div =
+document.createElement("div");
+
+div.className=
+"notificacion-recordatorio";
+
+
+div.innerHTML=`
+
+<h3>🔔 ¡Recordatorio! 💗</h3>
+
+<p>
+
+<strong>${escaparHTML(tarea.responsable)}</strong>,
+tienes una tarea pendiente:
+
+<br><br>
+
+📝 <strong>
+${escaparHTML(tarea.nombre)}
+</strong>
+
+<br><br>
+
+⏰ ${escaparHTML(tarea.hora)}
+
+</p>
+
+<button
+class="cerrar-recordatorio"
+onclick="this.parentElement.remove()">
+
+✨ Entendido
+
+</button>
+
+`;
+
+
+document.body.appendChild(div);
+
+
+setTimeout(()=>{
+
+if(div.parentElement){
+
+div.remove();
+
+}
+
+},15000);
+
+}
+
+
+/* ==============================
+   REVISIÓN CADA 10 SEGUNDOS
+============================== */
+
+setInterval(
+revisarRecordatorios,
+10000
+);
+
+
+/* ==============================
+   REINICIO DIARIO
+============================== */
+
+setInterval(()=>{
+
+const ahora=new Date();
+
+if(
+ahora.getHours()===0 &&
+ahora.getMinutes()===0
+){
+
+tareas.forEach(t=>{
+
+t.recordado=false;
+
+});
+
+guardarDatos();
+
+}
+
+},30000);
+
+
+/* ==============================
+   INICIAR
+============================== */
+
+actualizarTodo();
+
+</script>
+
+</body>
+</html>
